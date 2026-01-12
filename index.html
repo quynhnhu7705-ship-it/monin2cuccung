@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mónin Bé Vy & Bé Hảo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&family=Pattaya&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #FFD1DF;
+            --yellow-sun: #FFF9C4;
+            --text-brown: #5D4037;
+            --pink-bold: #FF80AB;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #E3F2FD 0%, #FFFFFF 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Container chính */
+        .main-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 50px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 4px solid white;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Pattaya', sans-serif;
+            color: var(--pink-bold);
+            font-size: 50px;
+            margin: 0 0 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        /* Khung Caption mới */
+        .caption-box {
+            background: var(--yellow-sun);
+            padding: 15px 20px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            color: var(--text-brown);
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.5;
+            border-left: 5px solid var(--pink-bold);
+            box-shadow: 5px 5px 0px var(--pink-light);
+        }
+
+        .avatar-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-box {
+            width: 130px;
+            height: 130px;
+            background: white;
+            border: 5px solid var(--pink-light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .avatar-box:hover {
+            transform: scale(1.1) rotate(5deg);
+            border-color: var(--pink-bold);
+        }
+
+        .avatar-box img {
+            width: 80%;
+            height: 80%;
+        }
+
+        .name-tag {
+            margin-top: 15px;
+            background: white;
+            padding: 8px 25px;
+            border-radius: 30px;
+            color: var(--text-brown);
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Nút bấm gọi dậy */
+        .btn-call {
+            margin-top: 40px;
+            background: var(--pink-bold);
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 128, 171, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-call:hover {
+            background: #F06292;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <h1>Mónin! ☀️</h1>
+        
+        <div class="caption-box" id="caption">
+            "Sáng rồi! Dậy thôi Vy ơi, dậy thôi Hảo ơi! Thế giới đang chờ những cô gái xinh đẹp chinh phục kìa. ✨"
+        </div>
+
+        <div class="avatar-container">
+            <div class="profile">
+                <div class="avatar-box">
+                    <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Vy&hairColor=f59794" alt="Bé Vy">
+                </div>
+                <div class="name-tag">Bé Vy</div>
+            </div>
+
+            <div class="profile">
+                <div class="avatar-box" style="animation-delay: 2s;">
+                    <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Hao&hairColor=4d2d1f" alt="Bé Hảo">
+                </div>
+                <div class="name-tag">Bé Hảo</div>
+            </div>
+        </div>
+
+        <button class="btn-call" onclick="changeCaption()">Gửi lời chúc mới!</button>
+    </div>
+
+    <script>
+        const caps = [
+            "Mónin! Một ngày mới rực rỡ như cốc trà sữa nhé Vy và Hảo! 🧋",
+            "Dậy đi ngáp-star Hollywood ơi! Sáng rực rỡ lắm rồi. ☀️",
+            "Mónin! Chúc hai bé túi tiền tinh ting, deadline bay biến! 💸",
+            "Hôm nay trời xanh mây trắng, Vy và Hảo chỉ cần cười tươi là đủ! ☁️",
+            "Gửi 2 cái ôm siêu to khổng lồ cho buổi sáng tốt lành! ❤️"
+        ];
+
+        function changeCaption() {
+            const box = document.getElementById('caption');
+            const randomCap = caps[Math.floor(Math.random() * caps.length)];
+            box.innerText = `"${randomCap}"`;
+        }
+    </script>
+</body>
+</html>
